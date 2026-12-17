@@ -1,0 +1,1374 @@
+/* ==========================================================
+   বিজ্ঞান পাজল ল্যাব - স্টাইল
+   শিশুবান্ধব, রঙিন, পড়তে সহজ এবং রেসপনসিভ।
+   ========================================================== */
+
+/* ---------- বেস / রিসেট ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; height: 100%; }
+body {
+  margin: 0;
+  font-family: "Noto Sans Bengali", "Hind Siliguri", "Nirmala UI", "Vrinda", "Kalpurush", "Segoe UI", "Trebuchet MS", sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #1f2937;
+  background: linear-gradient(180deg, #c7f0ff 0%, #f0f9ff 30%, #fffdf2 100%);
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+img, svg { max-width: 100%; height: auto; display: block; }
+button { font: inherit; color: inherit; cursor: pointer; }
+h1, h2, h3, p { margin: 0; }
+
+/* কিবোর্ড ফোকাস */
+:focus-visible {
+  outline: 4px solid #f59e0b;
+  outline-offset: 3px;
+}
+
+/* স্কিপ লিংক */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: #2563eb;
+  color: #fff;
+  padding: 0.75rem 1rem;
+  border-radius: 0 0 8px 0;
+  z-index: 10000;
+  font-weight: 700;
+}
+.skip-link:focus { left: 0; }
+
+/* ---------- আকাশের সাজসজ্জা (অ্যানিমেটেড) ---------- */
+.sky-decor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.cloud {
+  position: absolute;
+  font-size: 4rem;
+  opacity: 0.55;
+  filter: drop-shadow(0 6px 4px rgba(0,0,0,0.05));
+}
+.cloud-1 { top: 90px; left: 3%; animation: floatCloud 10s ease-in-out infinite; font-size: 4.5rem; }
+.cloud-2 { top: 160px; right: 6%; animation: floatCloud 12s ease-in-out infinite 1s; font-size: 3.5rem; }
+.cloud-3 { top: 40px; right: 25%; animation: floatCloud 9s ease-in-out infinite 2s; font-size: 3rem; }
+
+.twinkle { position: absolute; font-size: 1.6rem; animation: twinkle 2.4s ease-in-out infinite; }
+.star-1 { top: 120px; left: 18%; animation-delay: 0s; }
+.star-2 { top: 220px; right: 15%; animation-delay: 0.6s; }
+.star-3 { top: 60px; left: 55%; animation-delay: 1.2s; font-size: 1.2rem; }
+.star-4 { top: 300px; left: 8%; animation-delay: 1.8s; }
+
+.floaty { position: absolute; font-size: 2rem; opacity: 0.35; animation: bob 5s ease-in-out infinite; }
+.floaty-1 { top: 520px; left: 4%; animation-delay: 0s; }
+.floaty-2 { top: 420px; right: 4%; animation-delay: 1s; }
+.floaty-3 { top: 700px; right: 10%; animation-delay: 2s; font-size: 2.4rem; }
+
+@keyframes floatCloud {
+  0%, 100% { transform: translateX(0) translateY(0); }
+  50% { transform: translateX(18px) translateY(-8px); }
+}
+@keyframes twinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.7; }
+  50% { transform: scale(1.35) rotate(15deg); opacity: 1; }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-14px) rotate(5deg); }
+}
+
+/* ---------- হেডার ---------- */
+.site-header {
+  background: linear-gradient(135deg, #1d4ed8 0%, #7c3aed 50%, #ec4899 100%);
+  color: #fff;
+  padding: 0.45rem 0.9rem;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+  position: relative;
+  z-index: 2;
+  border-bottom: 4px solid #fde047;
+  flex: 0 0 auto;
+}
+.header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: nowrap;
+}
+.school-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+.school-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 50%;
+  border: 2px solid #fde047;
+  padding: 2px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  flex-shrink: 0;
+}
+.school-logo-fallback { display: none; width: 48px; height: 48px; align-items:center; justify-content:center; }
+.school-text { min-width: 0; }
+.school-name {
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #fff;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.15);
+  white-space: nowrap;
+}
+.school-sub { font-size: 0.75rem; color: #fde68a; margin-top: 1px; white-space: nowrap; }
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.1);
+  background: rgba(255,255,255,0.12);
+  padding: 0.35rem 0.8rem;
+  border-radius: 14px;
+  border: 2px solid rgba(255,255,255,0.2);
+  flex-shrink: 0;
+}
+.brand-icon {
+  font-size: 1.7rem;
+  line-height: 1;
+  display: inline-block;
+  animation: wiggle 2.5s ease-in-out infinite;
+}
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-10deg); }
+  75% { transform: rotate(10deg); }
+}
+.brand-tagline {
+  margin-top: 0;
+  font-size: 0.78rem;
+  opacity: 0.98;
+  font-weight: 600;
+}
+
+/* ---------- মেইন লেআউট ---------- */
+main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0.2rem 0.4rem;
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  scrollbar-width: thin;
+}
+
+/* স্ক্রিন দেখানো/লুকানো */
+.screen { display: none; min-height: 100%; }
+.screen.active {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 100%;
+  animation: fadeSlideIn 0.3s ease;
+  overflow: visible;
+}
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- হোম / হিরো ---------- */
+.hero {
+  text-align: center;
+  padding: 0.25rem 0.5rem 0.25rem;
+  flex: 0 0 auto;
+}
+.mascot-bubble {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.25rem;
+  background: #ffffff;
+  padding: 0.4rem 1rem 0.4rem 0.6rem;
+  border-radius: 20px;
+  border: 3px solid #fbcfe8;
+  box-shadow: 0 4px 10px rgba(236, 72, 153, 0.12);
+  animation: gentleBounce 3s ease-in-out infinite;
+}
+@keyframes gentleBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.mascot { position: relative; font-size: 3.2rem; line-height: 1; }
+.mascot-face { display: inline-block; }
+.mascot-hand {
+  position: absolute;
+  right: -10px;
+  top: 0;
+  font-size: 1.4rem;
+  animation: wave 1.2s ease-in-out infinite;
+  transform-origin: bottom left;
+}
+@keyframes wave {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(25deg); }
+  75% { transform: rotate(-10deg); }
+}
+.bubble p {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #7c3aed;
+}
+.hero h1 {
+  font-size: 1.7rem;
+  color: #1e3a8a;
+  margin-bottom: 0.1rem;
+  text-shadow: 2px 2px 0 #dbeafe;
+}
+.hero-sub {
+  font-size: 0.95rem;
+  color: #374151;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ---------- গেম কার্ড (হোম মেনু) ---------- */
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 0.6rem;
+  flex: 1 1 auto;
+  min-height: 0;
+  align-content: stretch;
+}
+.game-card {
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  background: #ffffff;
+  border: 3px solid #dbeafe;
+  border-radius: 20px;
+  padding: 0.9rem 0.9rem;
+  min-height: 0;
+  height: 100%;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  position: relative;
+  overflow: visible;
+}
+.game-card:hover {
+  transform: translateY(-6px) rotate(-0.5deg);
+  box-shadow: 0 14px 28px rgba(0,0,0,0.14);
+}
+.game-card:active { transform: translateY(-2px) scale(0.99); }
+
+.card-cell { border-color: #86efac; background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%); }
+.card-cell:hover { border-color: #22c55e; }
+.card-matter { border-color: #93c5fd; background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%); }
+.card-matter:hover { border-color: #3b82f6; }
+.card-chain { border-color: #fcd34d; background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%); }
+.card-chain:hover { border-color: #f59e0b; }
+.card-planets { border-color: #c4b5fd; background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 100%); }
+.card-planets:hover { border-color: #8b5cf6; }
+
+.card-badge {
+  position: absolute;
+  top: -12px;
+  right: 18px;
+  background: #f59e0b;
+  color: #422006;
+  font-size: 0.85rem;
+  font-weight: 800;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.card-cell .card-badge { background: #86efac; color: #14532d; }
+.card-matter .card-badge { background: #93c5fd; color: #1e3a8a; }
+.card-chain .card-badge { background: #fcd34d; color: #78350f; }
+.card-planets .card-badge { background: #c4b5fd; color: #4c1d95; }
+
+.card-emoji {
+  font-size: 2.6rem;
+  line-height: 1;
+  margin-bottom: 0.35rem;
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+.game-card:hover .card-emoji { transform: scale(1.15) rotate(-6deg); }
+.card-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #1e293b;
+  margin-bottom: 0.15rem;
+  line-height: 1.2;
+}
+.card-desc {
+  font-size: 0.84rem;
+  color: #4b5563;
+  margin-bottom: 0.35rem;
+  flex-grow: 1;
+  line-height: 1.25;
+}
+.card-play {
+  display: inline-block;
+  background: #2563eb;
+  color: #fff;
+  font-weight: 800;
+  padding: 0.45rem 0.9rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  margin-top: auto;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.12);
+}
+.card-cell .card-play { background: #16a34a; }
+.card-matter .card-play { background: #2563eb; }
+.card-chain .card-play { background: #d97706; color: #1f2937; }
+.card-planets .card-play { background: #7c3aed; }
+
+.home-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+  color: #4b5563;
+  font-size: 0.82rem;
+  background: #fffbeb;
+  border: 2px dashed #fcd34d;
+  padding: 0.3rem 0.7rem;
+  border-radius: 12px;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  flex: 0 0 auto;
+}
+.note-icon { font-size: 1.8rem; }
+
+/* ---------- গেম টপ বার ---------- */
+.game-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.25rem;
+  flex: 0 0 auto;
+}
+.score-badge {
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 12px;
+  min-width: 120px;
+  text-align: center;
+  box-shadow: 0 3px 8px rgba(37, 99, 235, 0.25);
+  border: 2px solid #93c5fd;
+}
+
+/* ---------- বাটন ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  font-weight: 800;
+  font-size: 1.05rem;
+  min-height: 50px;
+  min-width: 48px;
+  transition: transform 0.1s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 3px 0 rgba(0,0,0,0.08);
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(1px); box-shadow: 0 1px 0 rgba(0,0,0,0.08); }
+
+.btn-back {
+  background: #ffffff;
+  color: #1e40af;
+  border-color: #93c5fd;
+}
+.btn-back:hover { background: #eff6ff; }
+
+.btn-hint {
+  background: #fef9c3;
+  color: #854d0e;
+  border-color: #facc15;
+}
+.btn-hint:hover { background: #fef08a; }
+
+.btn-reset {
+  background: #f3f4f6;
+  color: #374151;
+  border-color: #d1d5db;
+}
+.btn-reset:hover { background: #e5e7eb; }
+
+.btn-primary {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #fff;
+  border-color: #16a34a;
+  font-size: 1.1rem;
+}
+.btn-primary:hover { filter: brightness(1.05); }
+
+.btn-secondary {
+  background: #fff;
+  color: #1e40af;
+  border-color: #93c5fd;
+}
+.btn-secondary:hover { background: #eff6ff; }
+
+/* ---------- গেম হেডার ---------- */
+.game-header {
+  text-align: center;
+  margin: 0.1rem 0 0.4rem;
+  flex: 0 0 auto;
+}
+.game-kicker {
+  display: inline-block;
+  background: #fde68a;
+  color: #92400e;
+  font-weight: 800;
+  font-size: 0.78rem;
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  margin-bottom: 0.15rem;
+  border: 2px solid #fcd34d;
+}
+.game-header h2 {
+  font-size: 1.45rem;
+  color: #1e3a8a;
+  margin-bottom: 0.15rem;
+  line-height: 1.2;
+}
+.game-instruction {
+  font-size: 0.95rem;
+  color: #374151;
+  max-width: 980px;
+  margin: 0 auto;
+  background: #f8fafc;
+  padding: 0.3rem 0.75rem;
+  border-radius: 10px;
+  border: 2px solid #e2e8f0;
+}
+
+.game-controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1.25rem;
+}
+
+/* ---------- ফিডব্যাক ও ইঙ্গিত ---------- */
+.feedback-area {
+  min-height: 0;
+  margin-top: 0.15rem;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.28rem 0.6rem;
+  border-radius: 8px;
+  flex: 0 0 auto;
+}
+.feedback-area:empty { padding: 0; min-height: 0; margin-top: 0; border: 0; display: none; }
+.feedback-success {
+  background: #dcfce7;
+  color: #166534;
+  border: 2px solid #86efac;
+  animation: popIn 0.25s ease;
+}
+.feedback-error {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 2px solid #fca5a5;
+}
+.feedback-info {
+  background: #eff6ff;
+  color: #1e40af;
+  border: 2px solid #93c5fd;
+}
+.hint-area {
+  margin-top: 0.6rem;
+  text-align: center;
+  font-size: 1.05rem;
+  color: #854d0e;
+  background: #fefce8;
+  border-radius: 12px;
+  padding: 0;
+  min-height: 0;
+}
+.hint-area:not(:empty) {
+  padding: 0.8rem 1rem;
+  border: 2px dashed #facc15;
+}
+
+/* ---------- ড্র্যাগযোগ্য টুকরা ---------- */
+.pieces-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: flex-start;
+  align-content: flex-start;
+  min-height: 0;
+  padding: 0.2rem;
+  border-radius: 10px;
+  overflow: visible;
+}
+.pieces-bank-wide { justify-content: center; }
+
+/* ড্র্যাগ এরিয়া টাচ স্ক্রল বন্ধ রাখে */
+.pieces-bank, .drop-zone, .planet-orbits, .solar-system, .cell-targets-layer, .sequence-slots { touch-action: none; }
+.game-header, .game-topbar, .game-controls, .feedback-area, .hint-area { min-width: 0; }
+
+.piece {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #ffffff;
+  color: #1f2937;
+  border: 3px solid #60a5fa;
+  border-radius: 16px;
+  padding: 0.75rem 1rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  min-height: 54px;
+  min-width: 90px;
+  justify-content: center;
+  box-shadow: 0 4px 0 #bfdbfe;
+  user-select: none;
+  touch-action: none; /* টাচ ড্র্যাগের জন্য জরুরি */
+  transition: transform 0.1s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  position: relative;
+}
+.piece:hover {
+  transform: translateY(-3px) rotate(-1deg);
+  box-shadow: 0 7px 0 #93c5fd;
+}
+.piece .piece-emoji { font-size: 1.25rem; line-height: 1; }
+
+.piece.dragging { opacity: 0.35; }
+
+.piece.keyboard-selected {
+  outline: 4px solid #f59e0b;
+  outline-offset: 3px;
+  background: #fffbeb;
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.2);
+}
+
+.piece.placed {
+  background: #dcfce7;
+  border-color: #22c55e;
+  color: #166534;
+  cursor: default;
+  box-shadow: 0 2px 0 #86efac;
+}
+.piece.placed:hover { transform: none; }
+
+/* ড্র্যাগের সময় ভাসমান কপি */
+.drag-ghost {
+  position: fixed;
+  z-index: 5000;
+  pointer-events: none;
+  opacity: 0.92;
+  transform: scale(1.06) rotate(3deg);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.25);
+  margin: 0;
+}
+
+/* ---------- ড্রপ জোন ---------- */
+.drop-zone {
+  border: 3px dashed #93c5fd;
+  background: #f8fafc;
+  border-radius: 16px;
+  min-height: 64px;
+  min-width: 120px;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  text-align: center;
+}
+.drop-zone .zone-label {
+  color: #64748b;
+  font-weight: 700;
+  font-size: 1rem;
+  pointer-events: none;
+}
+.drop-zone.drag-over {
+  background: #dbeafe;
+  border-color: #2563eb;
+  border-style: solid;
+  transform: scale(1.03);
+}
+.drop-zone.correct {
+  background: #dcfce7;
+  border-color: #22c55e;
+  border-style: solid;
+}
+.drop-zone.wrong {
+  background: #fef2f2;
+  border-color: #ef4444;
+  border-style: solid;
+}
+.drop-zone.filled .zone-label { display: none; }
+.drop-zone .placed { width: 100%; justify-content: center; }
+
+/* ---------- গেম ১: কোষ ডায়াগ্রাম ---------- */
+.cell-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: 0.75rem;
+  align-items: stretch;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.cell-diagram-wrap {
+  background: #ffffff;
+  border: 3px solid #bbf7d0;
+  border-radius: 20px;
+  padding: 0.5rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.cell-diagram {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cell-svg { width: 100%; height: 100%; max-height: 100%; border-radius: 10px; object-fit: contain; }
+
+.cell-targets-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.cell-target {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  min-width: 150px;
+  min-height: 58px;
+  padding: 0.4rem;
+  background: rgba(255,255,255,0.94);
+  border: 3px dashed #f59e0b;
+  border-radius: 14px;
+  font-size: 0.9rem;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  z-index: 5;
+}
+.cell-target .zone-label {
+  font-size: 0.88rem;
+  color: #92400e;
+  line-height: 1.25;
+  font-weight: 700;
+}
+.cell-target .target-dot {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: #f59e0b;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  left: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+  animation: pulseDot 1.8s ease-in-out infinite;
+}
+@keyframes pulseDot {
+  0%, 100% { transform: translateY(-50%) scale(1); }
+  50% { transform: translateY(-50%) scale(1.25); }
+}
+.cell-target.correct {
+  border-color: #22c55e;
+  background: #f0fdf4;
+}
+.cell-target.correct .target-dot { background: #22c55e; animation: none; }
+.cell-target.drag-over {
+  background: #fef3c7;
+  border-color: #d97706;
+  border-style: solid;
+}
+
+.cell-pieces-panel, .matter-pieces-panel, .sequence-pieces-panel {
+  background: #ffffff;
+  border: 3px solid #dbeafe;
+  border-radius: 18px;
+  padding: 0.6rem 0.75rem 0.5rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.panel-title {
+  font-size: 1.05rem;
+  color: #1e3a8a;
+  margin-bottom: 0.1rem;
+  flex: 0 0 auto;
+}
+.panel-help {
+  font-size: 0.82rem;
+  color: #4b5563;
+  margin-bottom: 0.35rem;
+  line-height: 1.25;
+  flex: 0 0 auto;
+}
+.kbd-hint { color: #6b7280; font-size: 0.9rem; }
+
+/* ---------- গেম ২: পদার্থ বাছাই ---------- */
+.matter-layout { display: flex; flex-direction: column; gap: 0.5rem; flex: 1 1 auto; min-height: 0; }
+.matter-bins {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 0.6rem;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.matter-bin {
+  background: #ffffff;
+  border: 3px solid #93c5fd;
+  border-radius: 16px;
+  padding: 0.45rem;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  overflow: hidden;
+}
+.matter-bin-header {
+  text-align: center;
+  padding: 0.7rem 0.5rem;
+  border-radius: 14px;
+  margin-bottom: 0.6rem;
+  font-weight: 800;
+  font-size: 1.35rem;
+}
+.matter-bin-header .bin-emoji { font-size: 1.8rem; display: block; margin-bottom: 0.1rem; }
+.bin-solid .matter-bin-header { background: #dbeafe; color: #1e40af; }
+.bin-liquid .matter-bin-header { background: #cffafe; color: #155e75; }
+.bin-gas .matter-bin-header { background: #e0e7ff; color: #3730a3; }
+.bin-solid { border-color: #60a5fa; }
+.bin-liquid { border-color: #22d3ee; }
+.bin-gas { border-color: #a5b4fc; }
+
+.matter-bin .drop-zone {
+  flex: 1;
+  min-height: 140px;
+  align-content: flex-start;
+  align-items: flex-start;
+  justify-content: center;
+  border-color: #cbd5e1;
+  background: #f8fafc;
+}
+.matter-bin .drop-zone .zone-label { width: 100%; padding: 1rem 0.25rem; color: #64748b; }
+.matter-bin .drop-zone .piece { width: auto; }
+
+/* ---------- গেম ৩: খাদ্যশৃঙ্খল (জঙ্গল ট্রেইল) ---------- */
+.fun-chain .sequence-slots {
+  position: relative;
+  background: linear-gradient(180deg, #ecfccb 0%, #dcfce7 100%);
+  padding: 1.25rem 1rem;
+  border-radius: 24px;
+  border: 3px solid #86efac;
+  box-shadow: inset 0 0 0 4px #f0fdf4;
+}
+.fun-chain .sequence-slots::before {
+  content: "🌳  🌿  পথ ধরে এগিয়ে যাও  🌿  🌳";
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #16a34a;
+  color: #fff;
+  padding: 0.2rem 1rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  white-space: nowrap;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+.fun-chain .sequence-slot {
+  background: #ffffffcc;
+  border-color: #86efac;
+}
+.fun-chain .slot-number { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+
+/* ---------- গেম ৪: সৌরজগৎ (সার্কুলার) ---------- */
+.planets-layout .sequence-label {
+  background: #1e1b4b;
+  color: #fde68a;
+  border-color: #4c1d95;
+}
+.solar-system {
+  position: relative;
+  width: min(44dvh, 42vw, 500px);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #312e81 0%, #1e1b4b 35%, #0f172a 100%);
+  border: 4px solid #6366f1;
+  box-shadow: 0 0 0 4px #c7d2fe, 0 10px 28px rgba(30,27,75,0.4);
+  overflow: visible;
+  flex: 0 0 auto;
+}
+.orbit-ring {
+  position: absolute;
+  border: 2px dashed rgba(165, 180, 252, 0.35);
+  border-radius: 50%;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.orbit-ring-1 { width: 24%; height: 24%; }
+.orbit-ring-2 { width: 38%; height: 38%; }
+.orbit-ring-3 { width: 52%; height: 52%; }
+.orbit-ring-4 { width: 64%; height: 64%; border-color: rgba(253, 224, 71, 0.25); }
+
+.sun-center {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 18%;
+  height: 18%;
+  min-width: 74px;
+  min-height: 74px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  z-index: 10;
+}
+.sun-glow {
+  position: absolute;
+  inset: -25%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(253,224,71,0.9) 0%, rgba(251,146,60,0.5) 40%, rgba(251,146,60,0) 70%);
+  animation: sunPulse 2.5s ease-in-out infinite;
+}
+@keyframes sunPulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.18); opacity: 1; }
+}
+.sun-core {
+  font-size: clamp(1.8rem, 3.8vw, 3.2rem);
+  line-height: 1;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 0 14px rgba(253, 224, 71, 0.9));
+  animation: sunSpin 18s linear infinite;
+}
+@keyframes sunSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.sun-label {
+  position: relative;
+  z-index: 2;
+  font-weight: 800;
+  color: #78350f;
+  font-size: 0.72rem;
+  background: #fde68a;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  margin-top: -2px;
+  border: 2px solid #f59e0b;
+}
+
+.planet-orbits { position: absolute; inset: 0; }
+.planet-slot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 14%;
+  min-width: 56px;
+  max-width: 88px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+.planet-slot-num {
+  width: 20px; height: 20px; font-size: 0.62rem;
+  background: linear-gradient(135deg, #f59e0b, #f97316);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+.planet-drop {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0.1rem;
+  background: rgba(255,255,255,0.94);
+  border-color: #a5b4fc;
+  border-width: 2px;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+}
+.planet-drop .zone-label { font-size: 0.6rem; color: #4338ca; line-height: 1.1; }
+.planet-drop .piece {
+  width: 100%;
+  min-width: 0;
+  padding: 0.35rem 0.2rem;
+  font-size: 0.85rem;
+  flex-direction: column;
+  gap: 0.1rem;
+  text-align: center;
+  border-radius: 10px;
+  box-shadow: none;
+}
+.planet-drop .piece .piece-emoji { font-size: 1.25rem; }
+.planet-drop .piece .piece-text { font-size: 0.62rem; line-height: 1.05; word-break: break-word; }
+.planet-drop.correct { background: #dcfce7; border-color: #22c55e; }
+
+.space-decor {
+  position: absolute;
+  font-size: 1.5rem;
+  animation: twinkle 2.5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+.sd1 { top: 6%; left: 8%; }
+.sd2 { top: 10%; right: 10%; animation-delay: 0.5s; }
+.sd3 { bottom: 8%; left: 10%; animation-delay: 1s; }
+.sd4 { bottom: 10%; right: 8%; animation-delay: 1.5s; font-size: 1.8rem; }
+
+.planet-bank-panel {
+  border-color: #a5b4fc;
+  background: linear-gradient(180deg, #eef2ff 0%, #ffffff 100%);
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* ---------- গেম ১ ও ২ ভিজ্যুয়াল সাজসজ্জা ---------- */
+.fun-cell .cell-diagram-wrap {
+  background: radial-gradient(circle at 20% 20%, #f0fdf4, #dcfce7);
+  border-color: #4ade80;
+  position: relative;
+}
+.fun-cell .cell-diagram-wrap::after {
+  content: "🔬 কোষের ভেতরের জগৎ";
+  position: absolute;
+  top: -12px; left: 20px;
+  background: #22c55e; color: #fff;
+  font-size: 0.82rem; font-weight: 800;
+  padding: 0.2rem 0.7rem; border-radius: 999px;
+  border: 2px solid #fff;
+}
+.fun-cell .cell-pieces-panel {
+  background: linear-gradient(180deg, #f0fdf4, #fff);
+  border-color: #86efac;
+}
+
+.fun-matter .matter-bin {
+  position: relative;
+  overflow: hidden;
+}
+.fun-matter .matter-bin::before {
+  content: "";
+  position: absolute;
+  top: -20px; right: -20px;
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.7);
+  pointer-events: none;
+}
+.fun-matter .bin-solid { background: linear-gradient(180deg, #eff6ff, #fff); }
+.fun-matter .bin-liquid { background: linear-gradient(180deg, #ecfeff, #fff); }
+.fun-matter .bin-gas { background: linear-gradient(180deg, #eef2ff, #fff); }
+.fun-matter .bin-gas .matter-bin-header::after { content: " ~ ~ ~"; font-size: 0.9rem; opacity: 0.7; }
+.fun-matter .bin-liquid .matter-bin-header::after { content: " 💦"; font-size: 0.9rem; }
+.fun-matter .bin-solid .matter-bin-header::after { content: " 🧱"; font-size: 0.9rem; }
+
+.matter-pieces-panel, .planet-bank-panel {
+  position: relative;
+}
+
+/* ---------- গেম ৩ ও ৪: ক্রম সাজানো (বেস) ---------- */
+.sequence-layout { display: flex; flex-direction: column; gap: 0.5rem; flex: 1 1 auto; min-height: 0; }
+.sequence-label {
+  text-align: center;
+  font-weight: 700;
+  color: #4b5563;
+  font-size: 0.9rem;
+  background: #f1f5f9;
+  padding: 0.3rem 0.6rem;
+  border-radius: 10px;
+  border: 2px solid #e2e8f0;
+  flex: 0 0 auto;
+}
+.sequence-slots {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0,1fr));
+  gap: 0.5rem;
+  flex: 0 0 auto;
+}
+.planets-slots {
+  grid-template-columns: repeat(4, 1fr);
+}
+.sequence-slot {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 0.35rem;
+  border: 2px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 0;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+.slot-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.05rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 2px 4px rgba(37,99,235,0.3);
+}
+.sequence-slot .drop-zone {
+  width: 100%;
+  flex: 1;
+  min-height: 72px;
+  flex-direction: column;
+  padding: 0.25rem;
+}
+.sequence-slot .drop-zone .piece {
+  width: 100%;
+  min-width: 0;
+  padding: 0.6rem 0.4rem;
+  font-size: 1rem;
+  flex-direction: column;
+  gap: 0.2rem;
+  text-align: center;
+}
+.sequence-slot .drop-zone .piece .piece-emoji { font-size: 1.5rem; }
+
+/* ---------- মডাল (জয়ের স্ক্রিন) ---------- */
+/* কনফেটি */
+.confetti-piece {
+  position: absolute;
+  top: -10px;
+  width: 10px;
+  height: 14px;
+  border-radius: 3px;
+  opacity: 0.9;
+  animation: confettiFall 1.6s ease-in forwards;
+  z-index: 1;
+}
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+  100% { transform: translateY(420px) rotate(360deg) scale(0.8); opacity: 0; }
+}
+
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  z-index: 2000;
+  padding: 1rem;
+  align-items: center;
+  justify-content: center;
+}
+.modal-overlay.show { display: flex; }
+.modal-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);
+  border-radius: 28px;
+  padding: 2rem 1.5rem;
+  max-width: 540px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  border: 4px solid #86efac;
+  animation: popIn 0.35s ease;
+  position: relative;
+  overflow: hidden;
+}
+@keyframes popIn {
+  from { transform: scale(0.85) translateY(20px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+.modal-confetti {
+  font-size: 2rem;
+  margin-bottom: 0.25rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.modal-confetti span {
+  display: inline-block;
+  animation: confettiBounce 1s ease-in-out infinite;
+}
+.modal-confetti span:nth-child(2) { animation-delay: 0.15s; }
+.modal-confetti span:nth-child(3) { animation-delay: 0.3s; }
+.modal-confetti span:nth-child(4) { animation-delay: 0.45s; }
+.modal-confetti span:nth-child(5) { animation-delay: 0.6s; }
+@keyframes confettiBounce {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(10deg); }
+}
+.win-mascot {
+  font-size: 4rem;
+  line-height: 1;
+  margin: 0.25rem 0;
+  animation: heroPop 1s ease-in-out infinite;
+}
+@keyframes heroPop {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.1) rotate(5deg); }
+}
+.modal-card h2 {
+  font-size: 2.3rem;
+  color: #16a34a;
+  margin-bottom: 0.5rem;
+}
+.win-message { font-size: 1.2rem; color: #374151; margin-bottom: 0.5rem; }
+.win-score {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #1e3a8a;
+  margin-bottom: 1.25rem;
+  min-height: 1.5rem;
+  background: #dbeafe;
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 12px;
+}
+.modal-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ---------- অ্যানিমেশন ---------- */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+.shake { animation: shake 0.35s ease; }
+
+@keyframes popCorrect {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+.pop-correct { animation: popCorrect 0.3s ease; }
+
+/* যারা কম মোশন পছন্দ করেন */
+@media (max-height: 760px) {
+  .hero-sub { display: none; }
+  .home-note { display: none; }
+  .mascot-bubble { display: none; }
+  .game-header .game-instruction { font-size: 0.8rem; }
+  .footer-inner { gap: 0.5rem; }
+  .planets-layout .solar-system { width: min(52dvh, 100%); }
+  .cell-diagram { max-height: 52dvh; }
+}
+@media (max-height: 620px) {
+  .site-header { padding: 0.25rem 0.6rem; }
+  .school-sub { display: none; }
+  .brand-tagline { display: none; }
+  .game-header { margin: 0; }
+  .game-kicker { display: none; }
+  .sequence-label { display: none; }
+  .panel-help { display: none; }
+  .matter-bin-header { font-size: 0.85rem; }
+  .planets-layout .solar-system { width: min(52dvh, 100%); }
+  .planet-slot { min-width: 56px; width: 14%; }
+  .planet-drop { min-height: 38px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ---------- লেআউট ফিট (স্ক্রল ছাড়া) ---------- */
+#screen-home { justify-content: space-between; gap: 0.25rem; }
+#screen-home .hero { flex: 0 0 auto; }
+#screen-home .game-grid { flex: 1 1 auto; min-height: 0; overflow: visible; align-content: center; }
+#screen-home .home-note { flex: 0 0 auto; }
+
+.game-layout, .matter-layout, .sequence-layout { flex: 1 1 auto; min-height: 0; overflow: hidden; }
+.planets-layout { overflow: visible !important; min-height: 0; }
+.matter-pieces-panel, .sequence-pieces-panel { flex: 0 0 auto; max-height: 22dvh; min-height: 0; }
+.cell-pieces-panel { flex: 1 1 auto; max-height: none; min-height: 0; }
+.matter-pieces-panel .pieces-bank, .sequence-pieces-panel .pieces-bank, .cell-pieces-panel .pieces-bank { flex: 1 1 auto; min-height: 0; overflow: auto; }
+.fun-chain .sequence-slots { flex: 0 0 auto; }
+.planets-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(210px, 0.55fr);
+  grid-template-areas: "label label" "solar bank";
+  gap: 0.35rem;
+  align-items: stretch;
+  overflow: visible !important;
+}
+.planets-layout .sequence-label { grid-area: label; font-size: 0.8rem; padding: 0.2rem 0.6rem; }
+.planets-layout .panel-help { display: block; }
+.planets-layout .solar-system { grid-area: solar; justify-self: center; align-self: center; width: min(52dvh, 52vw, 560px); max-width: 100%; }
+.planets-layout .planet-bank-panel { grid-area: bank; max-height: none; min-height: 0; overflow: auto; align-self: stretch; min-width: 0; }
+.planets-layout .planet-bank-panel .pieces-bank { overflow: auto; align-content:flex-start; }
+
+/* ---------- ফুটার ---------- */
+.site-footer {
+  text-align: center;
+  padding: 0.35rem 0.75rem;
+  color: #374151;
+  font-size: 0.8rem;
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(180deg, #eef2ff, #dbeafe);
+  border-top: 3px solid #93c5fd;
+  flex: 0 0 auto;
+}
+.footer-inner { max-width: 1200px; margin: 0 auto; display:flex; justify-content:center; gap:1rem; flex-wrap:wrap; align-items:center; }
+.footer-school { font-weight: 800; color: #1e3a8a; font-size: 0.85rem; margin: 0; }
+.footer-credit { color: #4b5563; margin: 0; }
+
+/* ---------- রেসপনসিভ ---------- */
+@media (max-width: 1100px) {
+  .game-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .card-desc { display: none; }
+  .game-card { padding: 0.75rem; }
+  .planets-layout { grid-template-columns: minmax(0,1.3fr) minmax(200px,0.7fr); grid-template-areas: "label label" "solar bank"; overflow: visible; }
+  .planets-layout .solar-system { width: min(52dvh, 100%); }
+  .planets-layout .planet-bank-panel { max-height: none; }
+}
+@media (max-width: 980px) {
+  .cell-layout { grid-template-columns: 1fr; }
+  .cell-diagram { max-width: 100%; }
+  .solar-system { width: min(640px, 100%); }
+}
+
+@media (max-width: 800px) {
+  .sequence-slots { grid-template-columns: repeat(3, 1fr); }
+  .cell-target { min-width: 130px; font-size: 0.82rem; }
+  .header-inner { flex-direction: column; align-items: flex-start; }
+  .brand { width: 100%; }
+  .solar-system { width: min(560px, 100%); }
+  .planet-slot { min-width: 84px; width: 18%; }
+  .planet-drop { min-height: 62px; }
+  .planet-drop .piece .piece-emoji { font-size: 1.35rem; }
+}
+
+@media (max-width: 700px) {
+  .planets-layout { grid-template-columns: minmax(0,1.25fr) minmax(170px,0.75fr); grid-template-areas: "label label" "solar bank"; gap: 0.25rem; overflow: visible !important; }
+  .planets-layout .solar-system { width: min(50dvh, 100%); }
+  .planets-layout .planet-bank-panel { max-height: none; overflow:auto; }
+  .planets-layout .panel-help { display: none; }
+  body { font-size: 14px; overflow: hidden; }
+  .hero h1 { font-size: 1.25rem; }
+  .hero-sub { display: none; }
+  .game-header h2 { font-size: 1.2rem; }
+  .brand { font-size: 1rem; padding: 0.25rem 0.5rem; }
+  .school-name { font-size: 0.72rem; white-space: normal; }
+  .school-sub { display: none; }
+  .header-inner { flex-wrap: wrap; gap: 0.35rem; }
+  .game-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0.5rem; }
+  .card-emoji { font-size: 2rem; }
+  .card-title { font-size: 1rem; }
+  .card-desc { display: none; }
+  .card-play { padding: 0.4rem 0.7rem; font-size: 0.85rem; }
+  .home-note { font-size: 0.75rem; padding: 0.3rem 0.5rem; }
+  .matter-bins { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 0.35rem; }
+  .matter-bin { min-height: 0; }
+  .matter-bin-header { font-size: 0.8rem; padding: 0.25rem; }
+  .matter-bin-header .bin-emoji { font-size: 1rem; }
+  .sequence-slots { grid-template-columns: repeat(5, minmax(0,1fr)); gap: 0.25rem; }
+  .sequence-slot .drop-zone { min-height: 52px; }
+  .slot-number { width: 28px; height: 28px; font-size: 0.8rem; }
+  .game-topbar { gap: 0.35rem; }
+  .score-badge { font-size: 0.85rem; min-width: 90px; padding: 0.35rem 0.5rem; }
+  .btn { min-height: 38px; font-size: 0.82rem; padding: 0.35rem 0.6rem; }
+  .game-instruction { font-size: 0.8rem; padding: 0.2rem 0.5rem; }
+  .panel-help { display: none; }
+  .panel-title { font-size: 0.9rem; }
+  .cell-layout { grid-template-columns: 1fr 0.8fr; gap: 0.4rem; }
+  .cell-target { min-width: 0; font-size: 0.65rem; min-height: 34px; }
+  .planet-drop { min-height: 44px; }
+  .planet-slot { min-width: 60px; }
+  .planet-drop .piece .piece-emoji { font-size: 1.1rem; }
+  .planet-drop .piece .piece-text { font-size: 0.62rem; }
+  .footer-school { font-size: 0.72rem; }
+  .footer-credit { font-size: 0.68rem; }
+  .cell-diagram { padding-bottom: 0; }
+  .cell-svg { max-height: 42dvh; }
+  .modal-card { padding: 1.25rem 1rem; }
+  .mascot-bubble { flex-direction: column; align-items: center; text-align: center; }
+
+  /* মোবাইলে সৌরজগৎ: কম্প্যাক্ট */
+  .planets-layout { grid-template-columns: 1fr; grid-template-areas: "label" "solar" "bank"; gap: 0.15rem; overflow: visible; }
+  .planets-layout .solar-system { width: min(44dvh, 92vw); margin: 0 auto; }
+  .planets-layout .planet-bank-panel { max-height: 20dvh; }
+}
+
+@media (max-width: 420px) {
+  .game-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0.4rem; }
+  .brand-name { font-size: 0.95rem; }
+  .school-logo { width: 40px; height: 40px; }
+  .card-title { font-size: 0.9rem; }
+  .cell-layout { grid-template-columns: 1fr; grid-template-rows: minmax(0,1fr) auto; }
+  .cell-svg { max-height: 34dvh; }
+  .cell-pieces-panel { max-height: 20dvh; }
+  .planet-orbits { grid-template-columns: 1fr 1fr; }
+  .planet-drop .piece .piece-text { font-size: 0.62rem; }
+}
