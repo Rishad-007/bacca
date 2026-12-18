@@ -598,7 +598,7 @@
       zone.setAttribute("tabindex", "0");
       zone.setAttribute("aria-label", "এখানে বসাও: " + t.label);
       zone.setAttribute("aria-dropeffect", "move");
-      zone.innerHTML = '<span class="target-dot" aria-hidden="true"></span><span class="zone-label">? ' + t.label + '</span>';
+      zone.innerHTML = '<span class="target-dot" aria-hidden="true"></span><span class="zone-label">?</span>';
       zone.addEventListener("keydown", onZoneKeyDown);
       targetsLayer.appendChild(zone);
     });
@@ -610,7 +610,7 @@
       const piece = createPiece({
         id: item.id,
         label: item.text,
-        emoji: "🏷️",
+        emoji: item.emoji || "🏷️",
         explanation: target ? target.explanation : "সঠিক!",
         gameKey: "cell"
       });

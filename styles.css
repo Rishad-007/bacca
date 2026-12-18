@@ -1372,3 +1372,65 @@ main {
   .planet-orbits { grid-template-columns: 1fr 1fr; }
   .planet-drop .piece .piece-text { font-size: 0.62rem; }
 }
+
+.fun-cell .cell-diagram-wrap::after {
+  content: "🔬"; position: absolute; font-size: 1.4rem; right: 10px; bottom: 6px; opacity: 0.6;
+}
+.photo-layout .cell-diagram-wrap::after { content: "🌞"; opacity: 0.75; }
+/* সালোকসংশ্লেষণ সীন */
+.photo-wrap { background: linear-gradient(180deg,#ecfeff 0%,#f0fdf4 100%); border-color:#86efac; }
+.photo-scene { width:100%; height:100%; }
+.photo-svg { width:100%; height:100%; max-height:100%; display:block; border-radius:10px; }
+.sun-group { transform-box: fill-box; transform-origin: 70px 58px; animation: sunPulse 3s ease-in-out infinite; }
+.sun-rays { transform-box: fill-box; transform-origin: 70px 58px; animation: raySpin 12s linear infinite; }
+.light-beam { animation: beamShimmer 2.2s ease-in-out infinite; }
+.leaf-left { transform-box: fill-box; transform-origin: 180px 150px; animation: leafSway 3.5s ease-in-out infinite; }
+.leaf-right { transform-box: fill-box; transform-origin: 240px 135px; animation: leafSway 4s ease-in-out infinite reverse; }
+.leaf-top { transform-box: fill-box; transform-origin: 212px 112px; animation: leafSway 3.2s ease-in-out infinite 0.4s; }
+.water-drop { animation: waterRise 2.2s linear infinite; }
+.water-drop.wd2 { animation-delay: 0.7s; }
+.water-drop.wd3 { animation-delay: 1.4s; }
+.co2-bubble { animation: co2Float 3s ease-in-out infinite; }
+.co2-bubble.cb2 { animation-delay: 0.8s; }
+.co2-bubble.cb3 { animation-delay: 1.6s; }
+.o2-bubble { animation: o2Rise 2.8s ease-in-out infinite; }
+.o2-bubble.ob2 { animation-delay: 0.9s; }
+.o2-bubble.ob3 { animation-delay: 1.7s; }
+.glucose-hint { animation: glucosePop 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 210px 165px; }
+.photo-particles { position:absolute; inset:0; pointer-events:none; z-index:2; }
+.photo-particles .p { position:absolute; font-size:0.7rem; font-weight:800; padding:0.1rem 0.3rem; border-radius:999px; opacity:0.85; }
+.p-co2 { background:#f1f5f9; color:#475569; border:1px solid #cbd5e1; }
+.p-o2 { background:#ede9fe; color:#6d28d9; border:1px solid #c4b5fd; }
+.p-h2o { background:transparent; border:0; font-size:1rem; }
+.p1 { left:78%; top:28%; animation: co2Drift 4s ease-in-out infinite; }
+.p2 { left:86%; top:42%; animation: co2Drift 4.5s ease-in-out infinite 1s; }
+.p3 { left:74%; top:18%; animation: o2Drift 3.8s ease-in-out infinite; }
+.p4 { left:84%; top:10%; animation: o2Drift 4.2s ease-in-out infinite 1.2s; }
+.p5 { left:36%; top:82%; animation: h2oDrift 3s ease-in-out infinite; }
+.p6 { left:56%; top:86%; animation: h2oDrift 3.4s ease-in-out infinite 0.8s; }
+
+@keyframes sunPulse { 0%,100%{ transform: scale(1); } 50%{ transform: scale(1.08); } }
+@keyframes raySpin { from{ transform: rotate(0deg); } to{ transform: rotate(360deg); } }
+@keyframes beamShimmer { 0%,100%{ opacity:0.75; } 50%{ opacity:1; } }
+@keyframes leafSway { 0%,100%{ transform: rotate(0deg); } 50%{ transform: rotate(4deg); } }
+@keyframes waterRise { 0%{ transform: translateY(0); opacity:0.9; } 100%{ transform: translateY(-45px); opacity:0; } }
+@keyframes co2Float { 0%,100%{ transform: translate(0,0); opacity:0.8; } 50%{ transform: translate(-10px,6px); opacity:1; } }
+@keyframes o2Rise { 0%,100%{ transform: translate(0,0); opacity:0.8; } 50%{ transform: translate(8px,-12px); opacity:1; } }
+@keyframes glucosePop { 0%,100%{ transform: scale(1); } 50%{ transform: scale(1.12); } }
+@keyframes co2Drift { 0%,100%{ transform: translate(0,0); opacity:0.7;} 50%{ transform: translate(-18px,10px); opacity:1;} }
+@keyframes o2Drift { 0%,100%{ transform: translate(0,0); opacity:0.7;} 50%{ transform: translate(10px,-18px); opacity:1;} }
+@keyframes h2oDrift { 0%{ transform: translateY(0); opacity:0.8;} 100%{ transform: translateY(-30px); opacity:0;} }
+
+.photo-layout .cell-target { min-width: 120px; min-height: 50px; font-size:0.82rem; padding:0.3rem; }
+.photo-layout .cell-target .zone-label { font-size:0.8rem; }
+.photo-layout .cell-diagram-wrap { min-height: 0; }
+.photo-layout .photo-scene { aspect-ratio: 4 / 3; height: auto; max-height: 100%; width: min(100%, 62dvh * 4 / 3); margin: 0 auto; }
+@media (max-width: 900px) {
+  .photo-layout .photo-scene { width: min(100%, 56dvh * 4 / 3); }
+  .photo-layout .cell-target { min-width: 100px; min-height: 44px; }
+}
+@media (max-width: 700px) {
+  .photo-layout .photo-scene { width: 100%; max-height: 46dvh; }
+  .photo-layout .cell-target { min-width: 92px; min-height: 42px; font-size:0.76rem; }
+  .photo-particles .p { font-size:0.6rem; }
+}
