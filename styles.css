@@ -806,36 +806,75 @@ main {
 .matter-bin .drop-zone .zone-label { width: 100%; padding: 1rem 0.25rem; color: #64748b; }
 .matter-bin .drop-zone .piece { width: auto; }
 
-/* ---------- গেম ৩: খাদ্যশৃঙ্খল (জঙ্গল ট্রেইল) ---------- */
-.fun-chain .sequence-slots {
-  position: relative;
-  background: linear-gradient(180deg, #ecfccb 0%, #dcfce7 100%);
-  padding: 1.25rem 1rem;
-  border-radius: 24px;
-  border: 3px solid #86efac;
-  box-shadow: inset 0 0 0 4px #f0fdf4;
+/* ---------- গেম ৩: খাদ্যশৃঙ্খল (অ্যানিমেটেড সিন) ---------- */
+.food-layout { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,0.65fr); gap: 0.75rem; align-items: stretch; flex: 1 1 auto; min-height: 0; }
+.food-scene-wrap { background: linear-gradient(180deg,#ecfeff 0%,#f0fdf4 100%); border:3px solid #86efac; border-radius:20px; padding:0.5rem; box-shadow:0 4px 10px rgba(0,0,0,0.06); min-height:0; display:flex; flex-direction:column; overflow:hidden; }
+.food-scene-wrap .sequence-label { flex:0 0 auto; margin-bottom:0.35rem; font-size:0.85rem; }
+.food-scene { position:relative; width:min(100%, 50dvh * 6 / 5); aspect-ratio: 6 / 5; margin:0 auto; flex:0 1 auto; max-height:100%; }
+.food-svg { width:100%; height:100%; display:block; border-radius:14px; }
+.food-targets-layer { position:absolute; inset:0; pointer-events:none; }
+.food-target { position:absolute; transform:translate(-50%,-50%); pointer-events:auto; min-width:92px; min-height:58px; padding:0.2rem; background:rgba(255,255,255,0.95); border:3px dashed #f59e0b; border-radius:14px; box-shadow:0 3px 8px rgba(0,0,0,0.14); z-index:6; }
+.food-target .zone-label { font-size:1.15rem; font-weight:900; color:#b45309; }
+.food-target .piece { flex-direction:column; gap:0.15rem; min-width:0; min-height:0; padding:0.2rem; font-size:0.72rem; line-height:1.05; border-radius:9px; box-shadow:none; }
+.food-target .piece .piece-emoji { font-size:1.25rem; }
+.food-target .target-dot { position:absolute; width:14px; height:14px; background:#f59e0b; border:3px solid #fff; border-radius:50%; left:-8px; top:50%; transform:translateY(-50%); box-shadow:0 1px 4px rgba(0,0,0,0.3); animation:pulseDot 1.8s ease-in-out infinite; }
+.food-target.correct { border-color:#22c55e; background:#f0fdf4; }
+.food-target.correct .target-dot { background:#22c55e; animation:none; }
+.food-target.drag-over { background:#fef3c7; border-color:#d97706; border-style:solid; }
+.food-step { position:absolute; top:-10px; right:-8px; width:22px; height:22px; border-radius:50%; background:linear-gradient(135deg,#f59e0b,#ea580c); color:#fff; font-size:0.72rem; font-weight:800; display:flex; align-items:center; justify-content:center; border:2px solid #fff; box-shadow:0 2px 4px rgba(0,0,0,0.2); }
+.food-pieces-panel .pieces-bank { align-content:flex-start; }
+.fc-eat-labels text { paint-order: stroke; stroke: #fff7ed; stroke-width: 3px; stroke-linejoin: round; }
+
+
+/* food chain animations */
+.fc-sun { transform-box: fill-box; transform-origin: 60px 55px; animation: sunPulse 3s ease-in-out infinite; }
+.fc-rays { transform-box: fill-box; transform-origin: 60px 55px; animation: raySpin 14s linear infinite; }
+.fc-energy path { stroke-dashoffset: 0; animation: energyFlow 2.5s linear infinite; }
+.fc-energy path:nth-child(2){ animation-delay:.4s; } .fc-energy path:nth-child(3){ animation-delay:.8s; } .fc-energy path:nth-child(4){ animation-delay:1.2s; }
+.blade { transform-box: fill-box; transform-origin: bottom center; animation: grassSway 3s ease-in-out infinite; }
+.blade.b2 { animation-duration: 3.6s; animation-delay:.3s; transform-origin: 120px 225px; }
+.blade.b3 { animation-duration: 3.2s; animation-delay:.6s; transform-origin: 165px 218px; }
+.blade.b4 { animation-duration: 3.8s; animation-delay:.2s; transform-origin: 35px 225px; }
+.blade.b1 { transform-origin: 70px 220px; }
+.fc-bug { transform-box: fill-box; transform-origin: 190px 170px; animation: bugHop 2.6s ease-in-out infinite; }
+.fc-frog { transform-box: fill-box; transform-origin: 285px 205px; animation: frogBounce 2.8s ease-in-out infinite; }
+.fc-snake { transform-box: fill-box; transform-origin: 360px 150px; animation: snakeSlither 3.5s ease-in-out infinite; }
+.fc-cloud { animation: cloudDrift 8s ease-in-out infinite; }
+.fc-cloud.c2 { animation-duration: 10s; animation-delay: 1s; }
+.food-particles { position:absolute; inset:0; pointer-events:none; z-index:2; }
+.fp { position:absolute; font-size:1rem; opacity:0.8; }
+.fp1 { left:12%; top:38%; animation: sparkle 2.2s ease-in-out infinite; }
+.fp2 { left:48%; top:52%; animation: leafFloat 3s ease-in-out infinite; }
+.fp3 { left:75%; top:22%; animation: sparkle 2.8s ease-in-out infinite .6s; }
+.fp4 { left:55%; top:18%; animation: butterfly 5s ease-in-out infinite; font-size:1.1rem; }
+
+@keyframes energyFlow { to { stroke-dashoffset: -22; } }
+@keyframes grassSway { 0%,100%{ transform: rotate(0deg);} 50%{ transform: rotate(5deg);} }
+@keyframes bugHop { 0%,100%{ transform: translate(0,0);} 40%{ transform: translate(6px,-10px);} 60%{ transform: translate(10px,-2px);} }
+@keyframes frogBounce { 0%,100%{ transform: translateY(0) scaleY(1);} 35%{ transform: translateY(-10px) scaleY(1.02);} 50%{ transform: translateY(0) scaleY(0.96);} }
+@keyframes snakeSlither { 0%,100%{ transform: translateX(0) rotate(0deg);} 50%{ transform: translateX(-6px) rotate(-2deg);} }
+@keyframes cloudDrift { 0%,100%{ transform: translateX(0);} 50%{ transform: translateX(10px);} }
+@keyframes leafFloat { 0%,100%{ transform: translate(0,0) rotate(0deg); opacity:0.7;} 50%{ transform: translate(8px,-10px) rotate(20deg); opacity:1;} }
+@keyframes butterfly { 0%,100%{ transform: translate(0,0) scale(1);} 25%{ transform: translate(12px,-8px) scale(1.05);} 50%{ transform: translate(4px,-14px) scale(1);} 75%{ transform: translate(-8px,-6px) scale(0.95);} }
+
+@media (max-width: 900px) {
+  .food-layout { grid-template-columns: 1fr; }
+  .food-scene { width: min(100%, 46dvh * 6 / 5); }
+  .food-pieces-panel { max-height: 20dvh; }
 }
-.fun-chain .sequence-slots::before {
-  content: "🌳  🌿  পথ ধরে এগিয়ে যাও  🌿  🌳";
-  position: absolute;
-  top: -14px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #16a34a;
-  color: #fff;
-  padding: 0.2rem 1rem;
-  border-radius: 999px;
-  font-size: 0.9rem;
-  font-weight: 800;
-  white-space: nowrap;
-  border: 2px solid #fff;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+@media (max-width: 700px) {
+  .food-layout { flex: 0 0 auto; overflow: visible; }
+  .food-scene-wrap { overflow: visible; }
+  .food-scene { width: 100%; max-height: 44dvh; }
+  .food-target { min-width: 84px; min-height: 54px; }
+  .food-target .zone-label { font-size:1rem; }
+  .food-target[data-accept="snake"] { top: 17% !important; }
 }
-.fun-chain .sequence-slot {
-  background: #ffffffcc;
-  border-color: #86efac;
+@media (max-height: 760px) and (min-width: 701px) {
+  .food-layout { grid-template-columns: minmax(0,1.3fr) minmax(180px,0.7fr); gap:0.4rem; }
+  .food-scene { width: min(100%, 46dvh * 6 / 5); }
+  .food-pieces-panel .panel-help { display:none; }
 }
-.fun-chain .slot-number { background: linear-gradient(135deg, #f59e0b, #ea580c); }
 
 /* ---------- গেম ৪: সৌরজগৎ (সার্কুলার) ---------- */
 .planets-layout .sequence-label {
@@ -1249,6 +1288,11 @@ main {
 #screen-home .home-note { flex: 0 0 auto; }
 
 .game-layout, .matter-layout, .sequence-layout { flex: 1 1 auto; min-height: 0; overflow: hidden; }
+@media (min-width: 901px) {
+  .food-layout { flex: 0 0 auto; }
+  .food-scene-wrap { flex: 0 0 auto; overflow: visible; }
+  .food-scene { width: min(100%, 68dvh * 6 / 5); max-height: none; flex: none; }
+}
 .planets-layout { overflow: visible !important; min-height: 0; }
 .matter-pieces-panel, .sequence-pieces-panel { flex: 0 0 auto; max-height: 22dvh; min-height: 0; }
 .cell-pieces-panel { flex: 1 1 auto; max-height: none; min-height: 0; }
@@ -1430,6 +1474,7 @@ main {
   .photo-layout .cell-target { min-width: 100px; min-height: 44px; }
 }
 @media (max-width: 700px) {
+  .food-layout { flex: 0 0 auto; overflow: visible; }
   .photo-layout .photo-scene { width: 100%; max-height: 46dvh; }
   .photo-layout .cell-target { min-width: 92px; min-height: 42px; font-size:0.76rem; }
   .photo-particles .p { font-size:0.6rem; }

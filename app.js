@@ -723,32 +723,22 @@
         slotsWrap.appendChild(slot);
       });
     } else {
-      // Linear slots (food chain) - shown as a fun trail
+      // Food chain: animated scene targets (positions from data)
       data.order.forEach(function (item, index) {
-        const slot = document.createElement("div");
-        slot.className = "sequence-slot";
-        slot.setAttribute("role", "listitem");
-
-        const num = document.createElement("div");
-        num.className = "slot-number";
-        num.textContent = String(index + 1);
-        num.setAttribute("aria-hidden", "true");
-
         const zone = document.createElement("div");
-        zone.className = "drop-zone";
+        zone.className = "drop-zone food-target";
         zone.dataset.game = gameKey;
         zone.dataset.accept = item.id;
         zone.dataset.single = "true";
+        zone.style.left = (item.x != null ? item.x : (10 + index * 18)) + "%";
+        zone.style.top = (item.y != null ? item.y : 50) + "%";
         zone.setAttribute("role", "button");
         zone.setAttribute("tabindex", "0");
-        zone.setAttribute("aria-label", "ঘর " + (index + 1) + ": সঠিক জিনিস এখানে রাখো");
+        zone.setAttribute("aria-label", "ধাপ " + (index + 1) + ": ছবির সঠিক জায়গায় জীব রাখো");
         zone.setAttribute("aria-dropeffect", "move");
-        zone.innerHTML = '<span class="zone-label">এখানে রাখো</span>';
+        zone.innerHTML = '<span class="target-dot" aria-hidden="true"></span><span class="zone-label">?</span><span class="food-step">' + (index + 1) + '</span>';
         zone.addEventListener("keydown", onZoneKeyDown);
-
-        slot.appendChild(num);
-        slot.appendChild(zone);
-        slotsWrap.appendChild(slot);
+        slotsWrap.appendChild(zone);
       });
     }
 

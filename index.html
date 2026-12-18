@@ -311,21 +311,125 @@
       </div>
 
       <div class="game-header">
-        <p class="game-kicker">গেম ৩</p>
+        <p class="game-kicker">গেম ৩ • জীববিজ্ঞান</p>
         <h2 id="foodChain-title">খাদ্যশৃঙ্খল সাজাও</h2>
         <p class="game-instruction" id="foodChain-instruction"></p>
       </div>
 
-      <div class="sequence-layout fun-chain">
-        <p class="sequence-label"><span aria-hidden="true">⬅️</span> এখান থেকে শুরু &nbsp;&nbsp;|&nbsp;&nbsp; এখানে শেষ <span aria-hidden="true">➡️</span></p>
-        <div class="sequence-slots" id="foodChain-slots" aria-label="খাদ্যশৃঙ্খলের ঘর" role="list">
-          <!-- JS দিয়ে তৈরি হবে -->
+      <div class="game-layout food-layout fun-food">
+        <div class="food-scene-wrap">
+          <p class="sequence-label chain-legend"><span aria-hidden="true">☀️</span> শক্তির পথ সাজাও</p>
+          <div class="food-scene" id="foodChain-diagram" role="group" aria-label="খাদ্যশৃঙ্খলের দৃশ্য যেখানে সঠিক জীব বসাতে হবে">
+            <svg class="food-svg" viewBox="0 0 420 350" preserveAspectRatio="xMidYMin meet" role="img" aria-label="খাদ্যশৃঙ্খলের দৃশ্য, বিভিন্ন জীব ও শক্তির প্রবাহের তীর">
+              <defs>
+                <linearGradient id="fcSky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#bae6fd"/><stop offset="100%" stop-color="#dcfce7"/>
+                </linearGradient>
+                <linearGradient id="fcGround" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#86efac"/><stop offset="100%" stop-color="#4d7c0f"/>
+                </linearGradient>
+                <filter id="fcGlow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <marker id="fcArr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#ea580c"/></marker>
+              </defs>
+              <rect x="0" y="0" width="420" height="185" fill="url(#fcSky)"/>
+              <rect x="0" y="185" width="420" height="165" fill="url(#fcGround)"/>
+              <ellipse cx="85" cy="238" rx="72" ry="26" fill="#60a5fa" opacity="0.45"/>
+              <ellipse cx="85" cy="238" rx="56" ry="16" fill="#93c5fd" opacity="0.45"/>
+
+              <!-- সূর্য -->
+              <g class="fc-sun" filter="url(#fcGlow)">
+                <circle cx="58" cy="58" r="30" fill="#fde047"/>
+                <circle cx="58" cy="58" r="23" fill="#facc15"/>
+                <circle cx="52" cy="52" r="6" fill="#fef9c3" opacity="0.85"/>
+              </g>
+              <g class="fc-rays">
+                <line x1="58" y1="14" x2="58" y2="2" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round"/>
+                <line x1="58" y1="102" x2="58" y2="114" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round"/>
+                <line x1="14" y1="58" x2="2" y2="58" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round"/>
+                <line x1="102" y1="58" x2="114" y2="58" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round"/>
+                <line x1="27" y1="27" x2="18" y2="18" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round"/>
+                <line x1="89" y1="27" x2="98" y2="18" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round"/>
+                <line x1="27" y1="89" x2="18" y2="98" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round"/>
+                <line x1="89" y1="89" x2="98" y2="98" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round"/>
+              </g>
+
+              <!-- শক্তির তীর (কে কাকে খায়) -->
+              <g class="fc-energy">
+                <path d="M72 90 C95 130 105 160 108 200" fill="none" stroke="#fb923c" stroke-width="4" stroke-dasharray="8 5" marker-end="url(#fcArr)"/>
+                <path d="M145 228 C175 214 205 198 235 185" fill="none" stroke="#fb923c" stroke-width="4" stroke-dasharray="8 5" marker-end="url(#fcArr)"/>
+                <path d="M255 175 C285 185 305 200 325 215" fill="none" stroke="#fb923c" stroke-width="4" stroke-dasharray="8 5" marker-end="url(#fcArr)"/>
+                <path d="M335 205 C350 175 360 150 362 128" fill="none" stroke="#fb923c" stroke-width="4" stroke-dasharray="8 5" marker-end="url(#fcArr)"/>
+              </g>
+              <g class="fc-eat-labels" font-family="inherit" font-size="9" font-weight="800" fill="#9a3412">
+                <text x="96" y="150" transform="rotate(70 96 150)">শক্তি</text>
+                <text x="182" y="206">খায় →</text>
+                <text x="278" y="192">খায় →</text>
+                <text x="352" y="170" transform="rotate(-75 352 170)">খায়</text>
+              </g>
+
+              <!-- ঘাস (বড় ও স্পষ্ট) -->
+              <g class="fc-grass">
+                <g class="blade b1"><path d="M70 252 C62 228 56 210 60 192" stroke="#16a34a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M70 252 C78 228 86 212 90 194" stroke="#4ade80" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M70 252 C70 226 70 210 70 194" stroke="#22c55e" stroke-width="4" fill="none"/></g>
+                <g class="blade b2"><path d="M118 255 C112 232 106 216 110 198" stroke="#16a34a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M118 255 C126 232 134 216 138 200" stroke="#4ade80" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M118 255 C118 232 120 216 122 200" stroke="#22c55e" stroke-width="4" fill="none"/></g>
+                <g class="blade b3"><path d="M158 250 C152 232 150 220 152 206" stroke="#16a34a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M158 250 C166 232 172 220 176 208" stroke="#4ade80" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+                <g class="blade b4"><path d="M38 255 C32 235 28 222 30 208" stroke="#16a34a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M38 255 C44 235 50 222 54 208" stroke="#4ade80" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+              </g>
+
+              <!-- ঘাসফড়িং (বড়) -->
+              <g class="fc-bug">
+                <ellipse cx="185" cy="172" rx="30" ry="14" fill="#84cc16" stroke="#3f6212" stroke-width="2"/>
+                <circle cx="212" cy="166" r="8" fill="#a3e635" stroke="#3f6212" stroke-width="1.5"/>
+                <circle cx="215" cy="164" r="2.5" fill="#1f2937"/><circle cx="216" cy="163" r="1" fill="#fff"/>
+                <line x1="216" y1="158" x2="224" y2="148" stroke="#365314" stroke-width="1.8"/>
+                <line x1="212" y1="158" x2="206" y2="148" stroke="#365314" stroke-width="1.8"/>
+                <path d="M164 180 L150 196 M172 182 L164 200 M190 182 L194 200 M200 180 L212 196" stroke="#3f6212" stroke-width="2" stroke-linecap="round"/>
+                <ellipse cx="178" cy="162" rx="14" ry="7" fill="#bef264" opacity="0.85" transform="rotate(-20 178 162)" stroke="#65a30d"/>
+                <ellipse cx="192" cy="160" rx="12" ry="6" fill="#d9f99d" opacity="0.75" transform="rotate(-10 192 160)" stroke="#65a30d"/>
+              </g>
+
+              <!-- ব্যাঙ (বড়) -->
+              <g class="fc-frog">
+                <ellipse cx="285" cy="225" rx="38" ry="24" fill="#4ade80" stroke="#15803d" stroke-width="2.5"/>
+                <ellipse cx="282" cy="232" rx="22" ry="12" fill="#bbf7d0" opacity="0.7"/>
+                <circle cx="306" cy="205" r="14" fill="#86efac" stroke="#15803d" stroke-width="2"/>
+                <circle cx="312" cy="200" r="6" fill="#fff" stroke="#166534" stroke-width="1"/><circle cx="314" cy="200" r="3" fill="#1f2937"/><circle cx="315" cy="199" r="1" fill="#fff"/>
+                <circle cx="298" cy="200" r="5" fill="#fff" stroke="#166534" stroke-width="1"/><circle cx="300" cy="200" r="2.5" fill="#1f2937"/>
+                <path d="M302 214 Q312 220 322 214" stroke="#166534" stroke-width="1.8" fill="none"/>
+                <path d="M252 232 C236 245 228 258 235 262" stroke="#16a34a" stroke-width="5" fill="none" stroke-linecap="round"/>
+                <path d="M318 234 C334 246 340 258 334 262" stroke="#16a34a" stroke-width="5" fill="none" stroke-linecap="round"/>
+                <path d="M256 248 L248 258 M256 248 L258 260 M256 248 L246 252" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M326 250 L334 260 M326 250 L324 262 M326 250 L336 254" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+
+              <!-- সাপ (বড়) -->
+              <g class="fc-snake">
+                <path d="M330 112 C355 125 372 112 385 132 C398 152 388 172 368 166 C350 160 354 142 368 142" fill="none" stroke="#16a34a" stroke-width="13" stroke-linecap="round"/>
+                <path d="M330 112 C355 125 372 112 385 132 C398 152 388 172 368 166 C350 160 354 142 368 142" fill="none" stroke="#86efac" stroke-width="5" stroke-linecap="round"/>
+                <path d="M340 118 L346 126 M356 122 L358 132 M370 132 L366 142 M380 150 L372 156" stroke="#15803d" stroke-width="1.5"/>
+                <ellipse cx="328" cy="110" rx="12" ry="9" fill="#4ade80" stroke="#15803d" stroke-width="2"/>
+                <circle cx="324" cy="107" r="2.5" fill="#fef08a" stroke="#713f12" stroke-width="0.8"/><circle cx="325" cy="107" r="1.2" fill="#1f2937"/>
+                <path d="M317 112 L308 109 M317 114 L308 117" stroke="#ef4444" stroke-width="1.5" stroke-linecap="round"/>
+              </g>
+
+              <!-- মেঘ -->
+              <g class="fc-cloud c1"><ellipse cx="300" cy="40" rx="28" ry="12" fill="#fff" opacity="0.85"/><ellipse cx="322" cy="45" rx="20" ry="10" fill="#fff" opacity="0.85"/><ellipse cx="280" cy="46" rx="16" ry="9" fill="#fff" opacity="0.85"/></g>
+              <g class="fc-cloud c2"><ellipse cx="200" cy="30" rx="22" ry="9" fill="#fff" opacity="0.75"/><ellipse cx="218" cy="34" rx="14" ry="8" fill="#fff" opacity="0.75"/></g>
+
+              <text x="210" y="26" text-anchor="middle" font-size="10" fill="#166534" font-weight="800" font-family="inherit">কে কাকে খায়? তীর চিহ্ন দেখো</text>
+            </svg>
+            <div class="food-particles" aria-hidden="true">
+              <span class="fp fp1">✨</span><span class="fp fp2">🍃</span><span class="fp fp3">✨</span><span class="fp fp4">🦋</span>
+            </div>
+            <div id="foodChain-slots" class="food-targets-layer" aria-label="খাদ্যশৃঙ্খলের ড্রপ জোন"></div>
+          </div>
         </div>
 
-        <div class="sequence-pieces-panel">
-          <h3 class="panel-title">টুকরোগুলো</h3>
-          <p class="panel-help">প্রতিটি টুকরো সঠিক ঘরে টেনে দাও। <span class="kbd-hint">কিবোর্ড: Tab + Enter।</span></p>
-          <div id="foodChain-pieces" class="pieces-bank pieces-bank-wide" aria-label="খাদ্যশৃঙ্খলের টুকরা" role="list"></div>
+        <div class="cell-pieces-panel food-pieces-panel">
+          <h3 class="panel-title">জীবগুলো</h3>
+          <p class="panel-help">প্রতিটি জীব সঠিক জায়গায় টেনে দাও। <span class="kbd-hint">কিবোর্ড: Tab + Enter।</span></p>
+          <div id="foodChain-pieces" class="pieces-bank" aria-label="খাদ্যশৃঙ্খলের টুকরা" role="list"></div>
         </div>
       </div>
 
